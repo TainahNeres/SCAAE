@@ -73,6 +73,7 @@ jobs:
         SCRIPT_AFTER: |
           set -e
           cd ${{ secrets.SSH_TARGET_DIR }}
+          mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views bootstrap/cache storage/logs
           composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-progress
           php artisan config:clear
           php artisan route:clear
